@@ -1,0 +1,54 @@
+{
+  "name": "dsh-linear-mcp",
+  "version": "0.1.0",
+  "description": "Linear issues, projects and documents inside DeepSeek Harness, through Linear's official MCP server.",
+  "type": "module",
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "linear",
+    "mcp",
+    "issues",
+    "project-management"
+  ],
+  "license": "MIT",
+  "author": {
+    "name": "Fabio Motta",
+    "url": "https://github.com/fabiomotta0311"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/fabiomotta0311/dsh-linear-mcp.git"
+  },
+  "homepage": "https://github.com/fabiomotta0311/dsh-linear-mcp#readme",
+  "bugs": {
+    "url": "https://github.com/fabiomotta0311/dsh-linear-mcp/issues"
+  },
+  "files": [
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs",
+    "icon.svg",
+    "README.md",
+    "LICENSE"
+  ],
+  "exports": {
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "plugin": {
+      "displayName": "Linear",
+      "summary": {
+        "en": "Read and change Linear issues, projects and documents from chat.",
+        "zh-CN": "在对话中读取和修改 Linear 的 issue、项目和文档。"
+      }
+    }
+  }
+}

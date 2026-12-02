@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Linear",
+    "description": "Lê e altera issues, projetos e documentos do Linear pelo chat, usando o servidor MCP oficial do Linear. A conexão pede um login único no navegador; o token fica fora do DSH, em ~/.mcp-auth, e é renovado sozinho. Precisa de Node.js no PATH, porque a conexão usa npx. O agente cria, edita e comenta com as suas permissões do Linear, inclusive em times em que você pode escrever.",
+    "detail": "docs/DETAIL.md"
+  }
+}

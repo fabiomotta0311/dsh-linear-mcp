@@ -1,0 +1,28 @@
+# Linear for DeepSeek Harness.
+#
+# Connects the official remote MCP server (https://mcp.linear.app/mcp) through
+# `mcp-remote`, which performs the OAuth flow once in a browser and caches the
+# token in ~/.mcp-auth, refreshing it in the background. No API key is stored
+# by this bundle, and no Linear package is installed besides the proxy.
+#
+# stdio instead of a static bearer header on purpose: Linear's OAuth access
+# token expires, and mcp-remote renews it; a header copied into YAML would stop
+# working within the hour.
+#
+# Windows needs the `cmd /c` wrapper to launch the npx shim; other platforms
+# exec npx directly.
+- insert:
+    - id: mcp-linear
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        serverName: linear
+        transport: stdio
+        command: !!js "process.platform === 'win32' ? 'cmd' : 'npx'"
+        args: !!js "process.platform === 'win32' ? ['/c', 'npx', '-y', 'mcp-remote@latest', 'https://mcp.linear.app/mcp'] : ['-y', 'mcp-remote@latest', 'https://mcp.linear.app/mcp']"
+        toolCallTimeoutMs: 60000
+        failOnStartupError: false
+        reconnect:
+          enabled: true
+          initialDelayMs: 1000
+          maxDelayMs: 30000
+          maxAttempts: 10

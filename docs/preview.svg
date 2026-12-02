@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300">
+  <rect width="640" height="300" fill="none"/>
+
+  <!-- chat request -->
+  <rect x="48" y="96" width="200" height="108" rx="14" fill="#EEF0FB" stroke="#C9CFEF" stroke-width="2"/>
+  <path d="M84 204l-4 22 24-22z" fill="#EEF0FB" stroke="#C9CFEF" stroke-width="2"/>
+  <rect x="72" y="124" width="152" height="10" rx="5" fill="#9AA3D6"/>
+  <rect x="72" y="146" width="116" height="10" rx="5" fill="#B9BFE4"/>
+  <rect x="72" y="168" width="78" height="10" rx="5" fill="#B9BFE4"/>
+
+  <!-- connection -->
+  <path d="M272 150h58" fill="none" stroke="#4B5BD6" stroke-width="4" stroke-linecap="round"/>
+  <path d="M326 142l14 8-14 8z" fill="#4B5BD6"/>
+
+  <!-- issue cards -->
+  <rect x="368" y="76" width="224" height="62" rx="10" fill="#FFFFFF" stroke="#D7DBF0" stroke-width="2"/>
+  <circle cx="396" cy="107" r="9" fill="none" stroke="#4B5BD6" stroke-width="3"/>
+  <rect x="418" y="94" width="132" height="9" rx="4.5" fill="#8F97CC"/>
+  <rect x="418" y="112" width="88" height="9" rx="4.5" fill="#C3C8E6"/>
+
+  <rect x="368" y="162" width="224" height="62" rx="10" fill="#FFFFFF" stroke="#D7DBF0" stroke-width="2"/>
+  <circle cx="396" cy="193" r="9" fill="#4B5BD6"/>
+  <rect x="418" y="180" width="112" height="9" rx="4.5" fill="#8F97CC"/>
+  <rect x="418" y="198" width="146" height="9" rx="4.5" fill="#C3C8E6"/>
+</svg>

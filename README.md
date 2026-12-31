@@ -3,6 +3,24 @@
 Connects the agent to your Linear workspace through Linear's official MCP server: it can list,
 search, create and update issues, projects, documents and comments.
 
+## Which Linear integration should I use?
+
+This is an independent community bundle, not the official DeepSeek Harness connector.
+The current DSH release candidate (`0.4.0-rc.2`, verified 2026-12-31) publishes
+[`@deepseek-ai/dsh-linear`](https://www.npmjs.com/package/@deepseek-ai/dsh-linear),
+which is listed in DSH's official connector catalog and handles OAuth through the
+host's shared MCP manager. Prefer that connector for compatible Web/Desktop profiles:
+
+```sh
+dsh plugin --profile web add @deepseek-ai/dsh-linear
+```
+
+This package is retained as a separate, proxy-based option for existing installations;
+compatibility with individual older DSH releases must be checked. Do not enable both
+Linear integrations in the same profile: both use the `linear` MCP server name.
+When switching, remove this bundle, install the official connector and authorize
+through its Linear account page. Existing `mcp-remote` credentials are not migrated.
+
 ## Install
 
 ```sh
@@ -62,7 +80,11 @@ transport and a bearer header read from the environment:
 dsh plugin --profile web remove dsh-linear-mcp
 ```
 
-The cached OAuth token stays in `~/.mcp-auth`; delete that folder to revoke it locally.
+Removing the bundle does not revoke the OAuth grant. The proxy may retain its cached
+credentials under `~/.mcp-auth` (the exact layout depends on the installed proxy version).
+Revoke the authorization in Linear itself if you no longer need it. If clearing local
+credentials, follow the installed proxy's [documentation](https://www.npmjs.com/package/mcp-remote)
+and remove only the intended Linear credentials; other MCP connections may share that folder.
 
 ## How it works
 
